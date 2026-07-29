@@ -10,6 +10,10 @@ export const htmlModeSchema = z.enum(["normal", "reader", "prune"]);
 export const fetchContentTypeSchema = z.enum([
 	"text/html",
 	"application/json",
+	"text/markdown",
+	"text/plain",
+	"text/csv",
+	"application/x-latex",
 	"application/pdf",
 	"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 	"application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -25,9 +29,6 @@ export const fetchContentTypeSchema = z.enum([
 	"application/epub+zip",
 	"application/rtf",
 	"application/vnd.oasis.opendocument.text",
-	"text/csv",
-	"text/plain",
-	"application/x-latex",
 ]);
 export const userPromptSchema = z.string().min(1).max(10_000);
 
@@ -249,6 +250,7 @@ export const searchRequestSchema = z
 		prompt: userPromptSchema.optional(),
 		schema: z.record(z.string(), z.unknown()).optional(),
 		locationGeoCode: z.string().max(10).optional(),
+		contentTypes: z.array(fetchContentTypeSchema).optional(),
 		timeRange: z
 			.enum(["past_hour", "past_24_hours", "past_week", "past_month", "past_year"])
 			.optional(),

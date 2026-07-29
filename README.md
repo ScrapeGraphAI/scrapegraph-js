@@ -155,8 +155,19 @@ const res = await sgai.search({
   timeRange: "past_week",          // optional
   locationGeoCode: "us",           // optional
   fetchConfig: { /* ... */ },      // optional
+  contentTypes: [                  // optional, defaults to text-like types
+    "text/html",
+    "application/json",
+    "text/markdown",
+    "text/plain",
+  ],
 });
 ```
+
+By default `search` only scrapes text-like results (`text/html`, `application/json`,
+`text/markdown`, `text/plain`); PDFs, office documents and images are skipped. Pass
+`contentTypes` to change that, for example `contentTypes: ["text/html", "application/pdf"]`
+to include PDFs.
 
 ### crawl
 
