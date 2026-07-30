@@ -710,6 +710,25 @@ describe("search", () => {
 		expect(res.status).toBe("success");
 		expectRequest(0, "POST", "/search", searchParams);
 	});
+
+	test("with PDF options", async () => {
+		const body = {
+			results: [],
+			metadata: { search: {}, pages: { requested: 1, scraped: 0 } },
+		};
+		fetchSpy = spyOn(globalThis, "fetch").mockResolvedValueOnce(json(body));
+		const searchParams = {
+			query: "papers",
+			numResults: 1,
+			allowedTypes: ["application/pdf"] as const,
+			processors: [{ type: "pdf" as const, maxPages: 10 }],
+		};
+
+		const res = await sdk.search(API_KEY, searchParams);
+
+		expect(res.status).toBe("success");
+		expectRequest(0, "POST", "/search", searchParams);
+	});
 });
 
 describe("getCredits", () => {

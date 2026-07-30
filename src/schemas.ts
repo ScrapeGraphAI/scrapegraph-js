@@ -30,6 +30,10 @@ export const fetchContentTypeSchema = z.enum([
 	"application/rtf",
 	"application/vnd.oasis.opendocument.text",
 ]);
+export const pdfProcessorSchema = z.object({
+	type: z.literal("pdf"),
+	maxPages: z.union([z.literal(-1), z.number().int().min(1).max(500)]).default(25),
+});
 export const userPromptSchema = z.string().min(1).max(10_000);
 
 const PUBLIC_DOMAIN_RE =
@@ -250,7 +254,8 @@ export const searchRequestSchema = z
 		prompt: userPromptSchema.optional(),
 		schema: z.record(z.string(), z.unknown()).optional(),
 		locationGeoCode: z.string().max(10).optional(),
-		contentTypes: z.array(fetchContentTypeSchema).optional(),
+		allowedTypes: z.array(fetchContentTypeSchema).min(1).optional(),
+		processors: z.array(pdfProcessorSchema).min(1).optional(),
 		timeRange: z
 			.enum(["past_hour", "past_24_hours", "past_week", "past_month", "past_year"])
 			.optional(),

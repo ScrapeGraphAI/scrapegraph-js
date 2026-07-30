@@ -155,19 +155,14 @@ const res = await sgai.search({
   timeRange: "past_week",          // optional
   locationGeoCode: "us",           // optional
   fetchConfig: { /* ... */ },      // optional
-  contentTypes: [                  // optional, defaults to text-like types
-    "text/html",
-    "application/json",
-    "text/markdown",
-    "text/plain",
-  ],
+  allowedTypes: ["text/html", "application/pdf"], // optional MIME allowlist
+  processors: [{ type: "pdf", maxPages: 10 }],    // optional PDF page cap
 });
 ```
 
-By default `search` only scrapes text-like results (`text/html`, `application/json`,
-`text/markdown`, `text/plain`); PDFs, office documents and images are skipped. Pass
-`contentTypes` to change that, for example `contentTypes: ["text/html", "application/pdf"]`
-to include PDFs.
+By default `search` accepts every supported content type, including PDFs, and processes up to 25
+pages per PDF. Use `allowedTypes` to restrict accepted MIME types. Configure PDF processing
+separately with `processors`; `maxPages` accepts `1`–`500`, or `-1` for no page limit.
 
 ### crawl
 
