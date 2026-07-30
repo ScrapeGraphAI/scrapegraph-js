@@ -5,6 +5,12 @@ import {
 	scrapeRequestSchema,
 	searchRequestSchema,
 } from "../src/schemas.js";
+import type { SearchRequest } from "../src/types.js";
+
+const requestWithoutExplicitPageCap: SearchRequest = {
+	query: "example",
+	processors: [{ type: "pdf" }],
+};
 
 const requests = [
 	["scrape", scrapeRequestSchema, { url: "https://example.com" }],
@@ -14,6 +20,13 @@ const requests = [
 ] as const;
 
 describe("content type and PDF processor validation", () => {
+	test("request types and schemas allow the default 25-page PDF cap", () => {
+		expect(searchRequestSchema.parse(requestWithoutExplicitPageCap).processors).toEqual([
+			{ type: "pdf", maxPages: 25 },
+		]);
+		expect(searchRequestSchema.parse({ query: "example" }).processors).toBeUndefined();
+	});
+
 	for (const [name, schema, base] of requests) {
 		test(`${name} accepts the documented PDF configuration`, () => {
 			expect(
