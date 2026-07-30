@@ -219,6 +219,8 @@ export const scrapeFormatEntrySchema = z.discriminatedUnion("type", [
 export const scrapeRequestSchema = z.object({
 	url: urlSchema,
 	contentType: fetchContentTypeSchema.optional(),
+	allowedTypes: z.array(fetchContentTypeSchema).min(1).optional(),
+	processors: z.array(pdfProcessorSchema).min(1).optional(),
 	fetchConfig: fetchConfigSchema.optional(),
 	formats: z
 		.array(scrapeFormatEntrySchema)
@@ -238,6 +240,8 @@ export const extractRequestBaseSchema = z
 		prompt: userPromptSchema,
 		schema: z.record(z.string(), z.unknown()).optional(),
 		contentType: fetchContentTypeSchema.optional(),
+		allowedTypes: z.array(fetchContentTypeSchema).min(1).optional(),
+		processors: z.array(pdfProcessorSchema).min(1).optional(),
 		fetchConfig: fetchConfigSchema.optional(),
 	})
 	.refine((d) => d.url || d.html || d.markdown, {
@@ -524,7 +528,8 @@ export const crawlRequestSchema = z.object({
 		.describe(
 			'Glob-style URL patterns to exclude. Use "*/<slug>" for first-level paths and "**/<slug>/**" for nested paths.',
 		),
-	contentTypes: z.array(fetchContentTypeSchema).optional(),
+	allowedTypes: z.array(fetchContentTypeSchema).min(1).optional(),
+	processors: z.array(pdfProcessorSchema).min(1).optional(),
 	fetchConfig: fetchConfigSchema.optional(),
 });
 

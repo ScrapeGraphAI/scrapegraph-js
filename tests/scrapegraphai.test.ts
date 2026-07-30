@@ -881,7 +881,7 @@ describe("crawl", () => {
 		expectRequest(0, "POST", "/crawl", patternParams);
 	});
 
-	test("start with fetchConfig and contentTypes", async () => {
+	test("start with fetchConfig, allowedTypes, and processors", async () => {
 		const body = {
 			id: "crawl-abc",
 			status: "running",
@@ -893,7 +893,8 @@ describe("crawl", () => {
 
 		const configParams = {
 			url: "https://example.com",
-			contentTypes: ["text/html" as const, "application/pdf" as const],
+			allowedTypes: ["text/html" as const, "application/pdf" as const],
+			processors: [{ type: "pdf" as const, maxPages: 10 }],
 			fetchConfig: {
 				mode: "js" as const,
 				stealth: true,
